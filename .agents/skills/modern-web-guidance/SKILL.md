@@ -24,7 +24,7 @@ From the project root:
   ("confirm dialog", "date picker input", "responsive data table"). Leave out framework,
   product, file and app names. Split a compound task into separate searches.
 - `search` returns JSON (`id`, `description`). `retrieve` the ids that match, comma-separated,
-  plus the broad guide for the discipline when it applies (`html`, `css`, `forms`,
+  plus the broad guide for the discipline when it applies (`html`, `css`, `js`, `forms`,
   `accessibility`, `performance`, `security`). If nothing matches, rephrase once with the
   component noun. If still nothing, go on without it.
 - Output over 9.5 KB is saved to a temp file. Read that file with your file-reading tool.

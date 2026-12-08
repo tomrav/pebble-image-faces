@@ -12,6 +12,8 @@ through.
 The daily health check prints the pinned and latest versions and flags a newer one. Bumps
 aren't urgent: the guides change, but the pinned set stays usable.
 
+Upstream publishes a new `modern-web-guidance` release each Monday at about 15:00 UTC, so since 2026-12-08 Q bumps the pin once a month instead of every week (Q's own decision; Tom can change it), because each bump costs a tarball review plus a commit in each of four projects. The daily check's known-items list in `docs/daily-health-check.md` section 4 names the date of the next bump. A release that fixes a security advisory in the CLI is not held and is reported to Q at once.
+
 ## Bump
 
 1. `npm view modern-web-guidance@<new> version dist.integrity`.
@@ -36,6 +38,7 @@ aren't urgent: the guides change, but the pinned set stays usable.
 4. Reinstall in each project that uses it:
    `npx skills add ~/projects/devbox/config/skills/modern-web-guidance -a claude-code -a codex -y`,
    then commit that project's skill files by named paths.
+   After the reinstall in vacay, check `skills-lock.json` before committing: the skills CLI blanks the `computedHash` of the `agent-browser` entry there, so put the value from the previous commit back (`git show HEAD:skills-lock.json` shows it).
 5. Remove the old version's directory, checking the exact path first:
    `~/.local/share/devbox/modern-web-guidance/<old version>`.
 6. Add a change-log entry to `docs/host-baseline.md`.

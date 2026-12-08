@@ -1,10 +1,10 @@
 {
-  "version": 2,
   "skills": {
     "modern-web-guidance": {
+      "computedHash": "ce6d50519cd3463b65c2df7c471522a3f9c7e234a9deeb6c639da139fa7f2977",
       "source": "../devbox/config/skills/modern-web-guidance",
-      "sourceType": "local",
-      "computedHash": "9991c37f305770313852260c3ee82e57afc59c3339f985e18c5b04e8c2c26361"
+      "sourceType": "local"
     }
-  }
+  },
+  "version": 2
 }

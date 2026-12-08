@@ -7,8 +7,8 @@
 # UPDATING.md there; never edit a project's copy.
 set -euo pipefail
 
-VERSION=1.0.2
-INTEGRITY='sha512-ksFBCdzMl5xxf7wuF7XQbudQ6El1e2VrO0WzcH/U29NYGNzu0EZjtojkfwzFBSnmenDyl7QIwPCgYvfEmZHr+w=='
+VERSION=1.0.3
+INTEGRITY='sha512-X9X/4ML15R05w8kYqc29x8h2ctlKqczLQOeTULnPIM5gTpvuYi0shE4jq1NAsMgJmQaZNX/2HAgXpjcjafIOrg=='
 
 root="${MWG_HOME:-$HOME/.local/share/devbox/modern-web-guidance}"
 dir="$root/$VERSION"

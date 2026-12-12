@@ -12,7 +12,7 @@ through.
 The daily health check prints the pinned and latest versions and flags a newer one. Bumps
 aren't urgent: the guides change, but the pinned set stays usable.
 
-Upstream publishes a new `modern-web-guidance` release each Monday at about 15:00 UTC, so since 2026-12-08 Q bumps the pin once a month instead of every week (Q's own decision; Tom can change it), because each bump costs a tarball review plus a commit in each of four projects. The daily check's known-items list in `docs/daily-health-check.md` section 4 names the date of the next bump. A release that fixes a security advisory in the CLI is not held and is reported to Q at once.
+Upstream publishes a release each Monday at about 15:00 UTC. Since 2026-12-12 (Tom's decision), this pin follows the same 3-day hold after publication as the devbox's other npm pins, so a release becomes due on the Thursday; the monthly cadence of 2026-12-08 is cancelled. Once a release is 3 days old, the health check flags it and the Daily health check thread messages Q, who does the bump below. A release fixing a security advisory in the CLI is not held and is reported to Q at once.
 
 ## Bump
 
@@ -35,6 +35,7 @@ Upstream publishes a new `modern-web-guidance` release each Monday at about 15:0
    devbox checkout. It downloads and verifies the new copy and runs two sandboxed searches:
    telemetry off must pass, and a telemetry-on control must be refused when it tries to start
    the sender. Run one real search and retrieve from a project checkout.
+   Since CLI `1.0.4`, the control run of `scripts/mwg check` is allowed to read `~/.mwgrc`, because the CLI treats a refused read of that file as "telemetry off" and would then never start its sender. If a later version makes the control run fail again, find out what new check turns telemetry off before changing the control, and never loosen the normal run.
 4. Reinstall in each project that uses it:
    `npx skills add ~/projects/devbox/config/skills/modern-web-guidance -a claude-code -a codex -y`,
    then commit that project's skill files by named paths.

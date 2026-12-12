@@ -26,7 +26,8 @@ From the project root:
 - `search` returns JSON (`id`, `description`). `retrieve` the ids that match, comma-separated,
   plus the broad guide for the discipline when it applies (`html`, `css`, `js`, `forms`,
   `accessibility`, `performance`, `security`). If nothing matches, rephrase once with the
-  component noun. If still nothing, go on without it.
+  component noun, then browse with `mwg list --categories` and `mwg list -c <category>`. If
+  still nothing, go on without it.
 - Output over 9.5 KB is saved to a temp file. Read that file with your file-reading tool.
 - Check your code against the guide: its modern pattern, and the fallbacks the project's
   Baseline needs. In your summary, add one line per guide that shaped the change.

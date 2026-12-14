@@ -422,5 +422,21 @@
     };
   }
 
+  // Links to other sites (target=_blank, e.g. the Open-Meteo credit). Apps
+  // built with manifest v2 (SDK 4.44+) keep their settings page to declared
+  // domains, so following such a link does nothing; the Pebble app's
+  // Pebble.openUrl hands it to the phone's browser instead. Without it (older
+  // Pebble apps, a desktop browser) the link opens as usual.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[target="_blank"]') : null;
+    var P = window.Pebble;
+    if (!a || !/^https?:\/\//i.test(a.href) || !P || typeof P.openUrl !== 'function') { return; }
+    ev.preventDefault();
+    try {
+      var r = P.openUrl(a.href);
+      if (r && typeof r.catch === 'function') { r.catch(function () {}); }
+    } catch (e) { /* nothing more we can do from here */ }
+  });
+
   window.FaceConfig = { attach: attach, attachGrid: attachGrid, DATA_POINTS: DATA_POINTS };
 })();

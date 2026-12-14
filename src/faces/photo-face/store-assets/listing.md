@@ -50,6 +50,7 @@ The settings page previews everything before you save.
 
 ## Release notes history (latest first; 1.0.2's note was reworded 2026-08-08)
 
+- 1.5.0 — Built with SDK 4.44 and a `usesPermissions` list (Internet for `image-faces-config.pages.dev`, required; Internet for `api.open-meteo.com`, Location and Health, optional), weather retries every minute up to five times per 30-minute refresh when a request fails, settings-page CSS and fonts self-hosted on the settings site, and multi-select photo uploads included in a store release. See `release-1.5.0.txt`.
 - 1.4.1 — Launch with a selection never shows a built-in: the slow path loads the slot index first (a cached photo was invisible without it), asks the phone or shows the nearest cached selected photo, and the 8 s fallback does the same. Seen as "the lion before my photo" after leaving the face mid-write. See `release-1.4.1.txt`.
 - 1.4.0 — One bundled photo (space-1, marked `bundled` in library.json) instead of the first of each category; the other four stream and cache like everything else, and saved galleries remap their refs on load. See `release-1.4.0.txt`.
 - 1.3.1 — One image buffer reserved at launch for transfers, cache reads and slot writes. A Time 2 with the LCD clock and every data point had 45 KB free but no 28 KB block after a relaunch, so every photo not yet on the watch failed to load and the face cycled the few it held. See `release-1.3.1.txt`.

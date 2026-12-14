@@ -44,6 +44,7 @@ The storybook settings page previews everything before you save.
 
 ## Release notes
 
+- 1.7.0 — Built with SDK 4.44 and a `usesPermissions` list (Internet for `image-faces-config.pages.dev`, required; Internet for `api.open-meteo.com`, Location and Health, optional), weather retries every minute up to five times per 30-minute refresh when a request fails, and settings-page CSS and fonts self-hosted on the settings site. See `release-1.7.0.txt`.
 - 1.6.1 — Launch with a selection never shows Totoro unless selected: slot index loaded before the slow lookup, phone asked or nearest cached selected image shown, same for the 8 s fallback. See `release-1.6.1.txt`.
 - 1.6.0 — One bundled image (Totoro); `defaultSel` in franchises.json keeps the eight-image starting selection, seven of them streamed. Saved selections and per-image looks remap on load. See `release-1.6.0.txt`.
 - 1.5.1 — One image buffer reserved at launch for transfers, cache reads and slot writes, so a fragmented heap can no longer refuse every image not yet on the watch (found on Photo Face 1.3.0; same runtime). See `release-1.5.1.txt`.

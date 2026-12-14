@@ -1,7 +1,7 @@
 {
   "name": "photo-face",
   "author": "case",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "keywords": [
     "pebble-watchface"
   ],
@@ -16,6 +16,38 @@
       "configurable",
       "health",
       "location"
+    ],
+    "usesPermissions": [
+      {
+        "name": "Internet",
+        "parameters": {
+          "domains": [
+            "image-faces-config.pages.dev"
+          ]
+        },
+        "reason": "To load the settings page and the photo library",
+        "required": true
+      },
+      {
+        "name": "Internet",
+        "parameters": {
+          "domains": [
+            "api.open-meteo.com"
+          ]
+        },
+        "reason": "To get the current temperature and weather",
+        "required": false
+      },
+      {
+        "name": "Location",
+        "reason": "To show the weather where you are",
+        "required": false
+      },
+      {
+        "name": "Health",
+        "reason": "To show your steps and heart rate",
+        "required": false
+      }
     ],
     "messageKeys": [
       "IMG_TOTAL",

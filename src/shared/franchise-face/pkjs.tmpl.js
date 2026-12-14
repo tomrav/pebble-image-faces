@@ -742,6 +742,20 @@ function sendSettings() {
 // weather-condition point is placed; refreshed every 30 minutes.
 var WEATHER_REFRESH_MS = 30 * 60 * 1000;
 var weatherTimer = null;
+// A failed fetch retries a few times a minute apart: the phone refuses Location
+// and new domains until the user answers its permission prompt, and waiting
+// for the 30-minute refresh would leave the weather blank that long.
+var WEATHER_RETRY_MS = 60 * 1000;
+var WEATHER_RETRIES = 5;
+var weatherRetryTimer = null;
+var weatherRetries = 0;
+
+function retryWeather(why) {
+  console.log(why);
+  if (weatherRetryTimer || weatherRetries >= WEATHER_RETRIES) { return; }
+  weatherRetries++;
+  weatherRetryTimer = setTimeout(function () { weatherRetryTimer = null; fetchWeather(); }, WEATHER_RETRY_MS);
+}
 
 function fetchWeather() {
   if (!gridHas('temp') && !gridHas('cond')) { return; }
@@ -769,23 +783,26 @@ function fetchWeather() {
         else { cond = 4; }  // drizzle/rain/showers
         // Bit 3 flags night, so clear/partly-cloudy draw a moon after sunset.
         if (cur.is_day === 0) { cond |= 8; }
+        weatherRetries = 0;
         console.log('Weather: ' + t + '°' + cfg.tempUnit.toUpperCase() + ', code ' + wc + ' -> ' + cond);
         Pebble.sendAppMessage({ TEMP_NOW: t, COND_NOW: cond }, function () {}, function () {});
-      } catch (e) { console.log('Weather parse failed: ' + e); }
+      } catch (e) { retryWeather('Weather parse failed: ' + e); }
     };
-    xhr.onerror = function () { console.log('Weather fetch failed'); };
+    xhr.onerror = function () { retryWeather('Weather fetch failed'); };
     xhr.ontimeout = xhr.onerror;
   xhr.send();
   }, function (err) {
-    console.log('Geolocation failed: ' + JSON.stringify(err));
+    retryWeather('Geolocation failed: ' + JSON.stringify(err));
   }, { maximumAge: 15 * 60 * 1000, timeout: 15000 });
 }
 
 function armWeather() {
   if (weatherTimer) { clearInterval(weatherTimer); weatherTimer = null; }
+  if (weatherRetryTimer) { clearTimeout(weatherRetryTimer); weatherRetryTimer = null; }
+  weatherRetries = 0;
   if (gridHas('temp') || gridHas('cond')) {
     fetchWeather();
-    weatherTimer = setInterval(fetchWeather, WEATHER_REFRESH_MS);
+    weatherTimer = setInterval(function () { weatherRetries = 0; fetchWeather(); }, WEATHER_REFRESH_MS);
   }
 }
 

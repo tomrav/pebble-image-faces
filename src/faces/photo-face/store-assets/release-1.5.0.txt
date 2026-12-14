@@ -1,0 +1,6 @@
+Ready for the new Pebble app permissions and faster weather after setup.
+
+- The Pebble app now asks once for Photo Face's permissions with a reason for each; only the settings and photos site is required, while weather, location and health are optional
+- Weather appears within a minute or two after you allow location, instead of waiting up to half an hour
+- The settings page works under the new permission rules and looks the same
+- You can pick several photos at once when uploading or refreshing photos (on Android, this needs Pebble app 1.16 or newer)

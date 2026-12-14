@@ -174,7 +174,7 @@ for (const face of faces) {
   const pkg = {
     name: face.project,
     author: 'case',
-    version: '1.6.1',  // launch never paints a built-in over a selection
+    version: '1.7.0',  // manifest v2 permissions (SDK 4.44), weather retries, self-hosted page assets
     keywords: ['pebble-watchface'],
     private: true,
     dependencies: {},
@@ -184,6 +184,17 @@ for (const face of faces) {
       sdkVersion: '3',
       enableMultiJS: true,
       capabilities: ['configurable', 'location', 'health'],
+      // Manifest v2 (SDK 4.44+): the phone grants PebbleKit JS only what is
+      // declared here. Keep the domains in step with BASE and the weather URL
+      // in pkjs.tmpl.js; newer SDKs fail the build if health use is undeclared.
+      usesPermissions: [
+        { name: 'Internet', parameters: { domains: ['image-faces-config.pages.dev'] },
+          reason: `To load the settings page and the ${face.displayName} images`, required: true },
+        { name: 'Internet', parameters: { domains: ['api.open-meteo.com'] },
+          reason: 'To get the current temperature and weather', required: false },
+        { name: 'Location', reason: 'To show the weather where you are', required: false },
+        { name: 'Health', reason: 'To show your steps and heart rate', required: false },
+      ],
       // APPEND-ONLY wire ABI: array order assigns the numeric IDs shared by
       // the phone JS and the watch binary, which can transiently run
       // different versions. Never insert mid-list, never remove (the retired

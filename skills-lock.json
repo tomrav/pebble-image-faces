@@ -1,7 +1,7 @@
 {
   "skills": {
     "modern-web-guidance": {
-      "computedHash": "d2a78b2fc6661af97cc390c14d772c98328db72bcba0b894abb952368882bd46",
+      "computedHash": "b016eeb36addd70b0c9e5f26be903450b911d499eca32aa6bbab9ce773ad7543",
       "source": "../devbox/config/skills/modern-web-guidance",
       "sourceType": "local"
     }
